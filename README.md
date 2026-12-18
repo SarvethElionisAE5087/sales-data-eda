@@ -1,62 +1,62 @@
-# Product Sales Analysis
+# Product Sales Analysis (EDA)
 
-## Overview
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SarvethElionisAE5087/sales-data-eda/blob/main/Sales_Data_EDA_Mugesh.ipynb)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
 
-This project performs Exploratory Data Analysis (EDA) on a product sales dataset to identify top-performing products, revenue-generating categories, city-wise sales performance, and monthly sales trends.
+Exploratory data analysis of a product sales dataset. The notebook finds the top products, compares revenue across categories and cities, follows the monthly sales trend, and tests whether price affects the quantity sold. It ends with business recommendations.
 
-## Objectives
+## Key findings
 
-* Clean and preprocess the dataset
-* Identify top-selling products
-* Analyze category-wise revenue distribution
-* Perform city-wise sales analysis
-* Visualize monthly sales trends
-* Study the relationship between price and quantity sold
-* Generate business recommendations
+| Question | Answer |
+|---|---|
+| Top product by revenue | **Tennis Ball**, $96,227 |
+| Top category | **Sports**, $310,674 (22.7% of revenue) |
+| Top city | **Peshawar**, $284,654, narrowly ahead of Islamabad ($281,637) |
+| Does price drive quantity sold? | **No.** The correlation is −0.03, so price has almost no effect on units sold |
 
- Technologies Used
+Revenue is spread across all six categories: Sports leads, and Electronics is lowest at 12.6%.
 
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Google Colab
+## Charts
 
- Dataset Features
+| Top 5 products by revenue | Category revenue share |
+|---|---|
+| ![Bar chart of the top five products by revenue](images/top-products.png) | ![Pie chart of revenue share by category](images/category-revenue.png) |
 
-* Product ID
-* Product Name
-* Category
-* Price (USD)
-* Quantity Sold
-* Total Sales (USD)
-* Order Date
-* Customer City
+| Monthly sales trend | Price vs quantity sold |
+|---|---|
+| ![Line chart of monthly sales revenue](images/monthly-trend.png) | ![Scatter plot of price against quantity sold with a trend line](images/price-vs-quantity.png) |
 
-Visualizations
+## Recommendations
 
-1. Top 5 Products by Revenue (Bar Chart)
-2. Category Revenue Share (Pie Chart)
-3. Monthly Sales Trend (Line Chart)
-4. Price vs Quantity Sold (Scatter Plot)
-5. Correlation Heatmap
+- Focus inventory on the top-performing products.
+- Run targeted campaigns in the highest-revenue cities.
+- Use the monthly trend to plan inventory.
+- Because demand is not price-sensitive, test modest price increases.
 
-Key Findings
+## Steps
 
-* Sports category generated the highest revenue.
-* Peshawar was the top revenue-generating city.
-* Tennis Ball was the highest-selling product.
-* Price and Quantity Sold showed almost no correlation (-0.03).
+1. **Cleaning:** removes duplicate rows, fills missing totals with price × quantity, labels missing cities and categories as "Unknown", and parses the order dates.
+2. **Summary statistics** for the numeric columns.
+3. **Analysis** by product, category, city and month, plus the price–quantity correlation.
+4. **Visualisation:** four charts, each followed by a written observation.
 
-Business Recommendations
+## Dataset
 
-* Focus inventory on top-performing products.
-* Run targeted campaigns in high-revenue cities.
-* Use monthly sales trends for inventory planning.
+The dataset (`product_sales_dataset.csv`) is not included in this repository. It has these columns: Product ID, Product Name, Category, Price (USD), Quantity Sold, Total Sales (USD), Order Date and Customer City.
 
-Author
+## Run it
 
-Mugesh M
-BE Computer Science and Engineering
-Sathyabama Institute of Science and Technology
+- **In Google Colab:** click the badge above, run the cells, and upload `product_sales_dataset.csv` when the notebook asks for it.
+- **Locally:** `pip install -r requirements.txt`. Then remove the `google.colab` import, and in the upload cell replace the `files.upload()` lines with `df = pd.read_csv("product_sales_dataset.csv")`.
+
+## Tech
+
+Python · pandas · NumPy · Matplotlib · Seaborn · Google Colab
+
+## Author
+
+**Mugesh M**: B.E. Computer Science and Engineering, Sathyabama Institute of Science and Technology.
+
+[MIT License](LICENSE)
